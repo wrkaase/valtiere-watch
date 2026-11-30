@@ -11,10 +11,20 @@ import { useCar } from './store'
 /* Procedural coupe. Lengths in metres-ish; the car faces −X. */
 
 /** Extrusions are non-indexed, which shades flat. Weld vertices so the paint reflects smoothly. */
-function smooth(g: THREE.BufferGeometry) {
+function smooth(g: THREE.BufferGeometry, tumble: number, from: number, to: number) {
   g.deleteAttribute('normal')
   g.deleteAttribute('uv')
   const m = mergeVertices(g, 1e-4)
+  // Sculpt: taper the plan toward nose and tail, and pull the sides in as they rise (tumblehome).
+  const p = m.attributes.position as THREE.BufferAttribute
+  const ss = THREE.MathUtils.smoothstep
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i)
+    const y = p.getY(i)
+    const plan = 1 - 0.16 * ss(Math.abs(x), 1.5, 2.5) - (x < 0 ? 0.05 * ss(-x, 1.8, 2.5) : 0)
+    const tumbleK = 1 - tumble * ss(y, from, to)
+    p.setZ(i, p.getZ(i) * plan * tumbleK)
+  }
   m.computeVertexNormals()
   return m
 }
@@ -34,7 +44,7 @@ function bodyGeometry() {
   s.bezierCurveTo(2.42, 0.64, 2.38, 0.4, 2.28, 0.3)
   const g = new THREE.ExtrudeGeometry(s, { depth: 1.66, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.14, bevelSegments: 10, curveSegments: 64 })
   g.translate(0, 0, -0.83)
-  return smooth(g)
+  return smooth(g, 0.1, 0.55, 0.95)
 }
 
 function cabinGeometry() {
@@ -45,7 +55,7 @@ function cabinGeometry() {
   s.lineTo(-0.95, 0.84)
   const g = new THREE.ExtrudeGeometry(s, { depth: 1.06, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.16, bevelSegments: 8, curveSegments: 48 })
   g.translate(0, 0, -0.53)
-  return smooth(g)
+  return smooth(g, 0.32, 0.85, 1.3)
 }
 
 function Wheel({ x, z, forged, tireMat, rimMat, capMat, caliperMat }: { x: number; z: number; forged: boolean; tireMat: THREE.Material; rimMat: THREE.Material; capMat: THREE.Material; caliperMat: THREE.Material }) {

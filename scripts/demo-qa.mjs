@@ -5,7 +5,9 @@ import { mkdirSync, readFileSync } from 'node:fs'
 
 const BASE = process.env.BASE ?? 'http://localhost:3000'
 const all = [...readFileSync('lib/demos.ts', 'utf8').matchAll(/path: '([a-z-]+)'/g)].map((m) => m[1])
-const demos = process.env.DEMOS ? process.env.DEMOS.split(',') : all
+import { existsSync } from 'node:fs'
+const pick = process.env.DEMOS || (existsSync('qa-demos.txt') ? readFileSync('qa-demos.txt', 'utf8').trim() : '')
+const demos = pick ? pick.split(/[,\s]+/).filter(Boolean) : all
 mkdirSync('screens', { recursive: true })
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 const problems = []
