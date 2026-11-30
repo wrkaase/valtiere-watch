@@ -66,6 +66,31 @@ for (const demo of activeDemos) {
     await page.close()
   }
 }
+const interactionPage = await browser.newPage({ viewport: { width: 390, height: 844 } })
+if (demos.includes('apex') || demos.includes('ember')) {
+  interactionPage.on('request', (request) => {
+    if (!['GET', 'HEAD'].includes(request.method())) problems.push(`Unexpected demo request: ${request.method()} ${request.url()}`)
+  })
+}
+if (demos.includes('apex')) {
+  await interactionPage.goto(`${BASE}/apex`)
+  await interactionPage.getByRole('link', { name: 'Request paint correction' }).click()
+  const service = await interactionPage.getByLabel('Service', { exact: true }).inputValue()
+  if (service !== 'Paint correction') problems.push('Apex failed to select the requested service')
+  await interactionPage.getByLabel('Vehicle make and model').fill('Example car')
+  await interactionPage.getByLabel('Preferred date').fill('2030-06-20')
+  await interactionPage.getByRole('button', { name: 'Preview booking request' }).click()
+  await interactionPage.getByRole('status').filter({ hasText: 'nothing was sent or stored' }).waitFor()
+}
+if (demos.includes('ember')) {
+  await interactionPage.goto(`${BASE}/ember`)
+  await interactionPage.getByRole('button', { name: 'Bakery', exact: true }).click()
+  await interactionPage.getByRole('link', { name: 'Choose orange cardamom bun' }).click()
+  await interactionPage.getByLabel('Pickup café').selectOption('1')
+  await interactionPage.getByRole('button', { name: 'Preview order' }).click()
+  await interactionPage.getByRole('status').filter({ hasText: 'Orange cardamom bun at Garden Room' }).waitFor()
+}
+await interactionPage.close()
 await browser.close()
 writeFileSync('demo-layout-shifts.json', JSON.stringify(measurements, null, 2) + '\n')
 if (problems.length) {
