@@ -57,7 +57,7 @@ export default function OutdoorsSite() {
       </div>
 
       <header className="fixed inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-4 sm:px-8">
-        <span className="cond text-2xl tracking-wider">ALTVIK</span>
+        <span className="cond rounded-sm bg-ink/70 px-2 text-2xl tracking-wider">ALTVIK</span>
         <nav aria-label="Sections" className="cond hidden gap-6 text-sm tracking-widest uppercase sm:flex">
           <a href="#story">Story</a>
           <a href="#explore">Explore</a>

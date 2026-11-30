@@ -1,9 +1,9 @@
 // Altvik — a fictional outdoor equipment company. All specifications are invented.
 export type TimeId = 'dawn' | 'climb' | 'camp' | 'night'
 export const TIMES: Record<TimeId, { sun: [number, number, number]; sky: string; fog: string; light: string; intensity: number; ambient: number; label: string; text: string }> = {
-  dawn: { sun: [-20, 4, -10], sky: '#f3b99a', fog: '#e8b9a4', light: '#ffc49a', intensity: 1.6, ambient: 0.5, label: '05:42 · Dawn', text: 'Frost on the fly, coffee on the stove, and the ridge still in shadow.' },
+  dawn: { sun: [-20, 4, -10], sky: '#f3b99a', fog: '#e8b9a4', light: '#ffc49a', intensity: 2.4, ambient: 0.95, label: '05:42 · Dawn', text: 'Frost on the fly, coffee on the stove, and the ridge still in shadow.' },
   climb: { sun: [10, 30, 10], sky: '#9fc3dc', fog: '#c8dbe6', light: '#ffffff', intensity: 2.6, ambient: 0.8, label: '11:10 · The climb', text: 'Packed down to the size of a water bottle, the Fjell 2 disappears into your bag.' },
-  camp: { sun: [25, 6, 12], sky: '#f0a060', fog: '#e3a77c', light: '#ffb070', intensity: 1.8, ambient: 0.55, label: '19:25 · Camp', text: 'Pitched in four minutes, fly-first, with one person and cold hands.' },
+  camp: { sun: [25, 6, 12], sky: '#f0a060', fog: '#e3a77c', light: '#ffb070', intensity: 2.4, ambient: 0.85, label: '19:25 · Camp', text: 'Pitched in four minutes, fly-first, with one person and cold hands.' },
   night: { sun: [-10, 20, -20], sky: '#0e1626', fog: '#111a2c', light: '#9fb6ff', intensity: 0.5, ambient: 0.25, label: '23:58 · Night', text: 'Two vents, two doors, no condensation dripping on your face.' },
 }
 

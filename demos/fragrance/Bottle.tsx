@@ -67,7 +67,7 @@ function Flacon({ reduced }: { reduced: boolean }) {
         side: THREE.DoubleSide,
       }),
       liquid: new THREE.MeshPhysicalMaterial({ color: '#c9822f', roughness: 0.15, clearcoat: 1, transparent: true, opacity: 0.88, emissive: new THREE.Color('#c9822f'), emissiveIntensity: 0.35, flatShading: true }),
-      cap: new THREE.MeshPhysicalMaterial({ color: '#d6b26b', metalness: 1, roughness: 0.18, clearcoat: 0.6, flatShading: true }),
+      cap: new THREE.MeshPhysicalMaterial({ color: '#d6b26b', metalness: 0.85, roughness: 0.28, clearcoat: 0.6, flatShading: true, envMapIntensity: 2.2 }),
       collar: new THREE.MeshPhysicalMaterial({ color: '#2a2320', metalness: 0.6, roughness: 0.35 }),
     }),
     [],

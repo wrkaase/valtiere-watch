@@ -26,11 +26,22 @@ function Mountains() {
     }
     const ng = g.toNonIndexed()
     ng.computeVertexNormals()
+    // colour by height: meadow → rock → snow
+    const q = ng.attributes.position as THREE.BufferAttribute
+    const cols = new Float32Array(q.count * 3)
+    const meadow = new THREE.Color('#6f7d55'), rock = new THREE.Color('#8b8a82'), snow = new THREE.Color('#f2f2ee'), c = new THREE.Color()
+    for (let i = 0; i < q.count; i++) {
+      const h = q.getZ(i)
+      if (h < 6) c.copy(meadow).lerp(rock, Math.max(0, h) / 6)
+      else c.copy(rock).lerp(snow, Math.min(1, (h - 6) / 6))
+      cols.set([c.r, c.g, c.b], i * 3)
+    }
+    ng.setAttribute('color', new THREE.BufferAttribute(cols, 3))
     return ng
   }, [])
   return (
     <mesh geometry={geo} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-      <meshStandardMaterial color="#59654f" roughness={1} flatShading />
+      <meshStandardMaterial vertexColors roughness={1} flatShading />
     </mesh>
   )
 }
@@ -63,6 +74,7 @@ function Tent() {
 
   return (
     <group>
+      <group scale={1.4}>
       <mesh geometry={geo.dome} scale={[1.3, 1.15, 1.0]} castShadow>
         <meshStandardMaterial color="#e9e6dc" roughness={0.9} flatShading side={THREE.DoubleSide} />
       </mesh>
@@ -89,6 +101,7 @@ function Tent() {
             </button>
           </Html>
         ))}
+      </group>
     </group>
   )
 }
