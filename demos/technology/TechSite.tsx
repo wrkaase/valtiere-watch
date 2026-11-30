@@ -149,7 +149,8 @@ export default function TechSite() {
                 </button>
               ))}
             </div>
-            <dl role="tabpanel" aria-label={tab} className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
+            <div role="tabpanel" aria-label={tab}>
+            <dl className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
               {SPEC_TABS[tab].map(([k, v]) => (
                 <div key={k} className="grid gap-2 py-4 sm:grid-cols-3">
                   <dt className="mono text-xs text-ink/70 uppercase">{k}</dt>
@@ -157,6 +158,7 @@ export default function TechSite() {
                 </div>
               ))}
             </dl>
+            </div>
             <p className="mono mt-3 text-[11px] text-ink/70">Specifications are invented for this concept.</p>
 
             <div id="order" className="mt-20 grid gap-10 md:grid-cols-2">

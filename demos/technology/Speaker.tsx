@@ -61,7 +61,7 @@ function Speaker({ reduced }: { reduced: boolean }) {
   const mats = useMemo(
     () => ({
       knit: new THREE.MeshStandardMaterial({ color: '#e7e5df', roughness: 0.95, bumpMap: knit, bumpScale: 2 }),
-      metal: new THREE.MeshPhysicalMaterial({ color: '#c9ccd1', metalness: 1, roughness: 0.3, clearcoat: 0.4 }),
+      metal: new THREE.MeshPhysicalMaterial({ color: '#c9ccd1', metalness: 0.9, roughness: 0.4, clearcoat: 0.4, envMapIntensity: 2 }),
       dark: new THREE.MeshStandardMaterial({ color: '#1b1d21', roughness: 0.5, metalness: 0.4 }),
       cone: new THREE.MeshStandardMaterial({ color: '#2b2e33', roughness: 0.7 }),
       silk: new THREE.MeshPhysicalMaterial({ color: '#d9d4c8', roughness: 0.4, sheen: 1 }),
@@ -74,7 +74,7 @@ function Speaker({ reduced }: { reduced: boolean }) {
   )
   const geo = useMemo(
     () => ({
-      grille: new THREE.CylinderGeometry(1, 1, 2.6, 96, 1, true),
+      grille: new THREE.CylinderGeometry(1, 1, 2.8, 96, 1, true),
       cap: new THREE.CylinderGeometry(1, 1, 0.08, 96),
       ring: new THREE.TorusGeometry(0.98, 0.04, 16, 96),
       tweeter: new THREE.SphereGeometry(0.22, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2),
@@ -118,7 +118,7 @@ function Speaker({ reduced }: { reduced: boolean }) {
   return (
     <group ref={root}>
       <Part id="grille">
-        <mesh geometry={geo.grille} material={mats.knit} position={[0, 0.2, 0]} />
+        <mesh geometry={geo.grille} material={mats.knit} position={[0, 0.1, 0]} />
         <mesh geometry={geo.ring} material={mats.metal} position={[0, 1.5, 0]} rotation={[Math.PI / 2, 0, 0]} />
         <mesh geometry={geo.cap} material={mats.metal} position={[0, 1.52, 0]} />
       </Part>
@@ -159,15 +159,16 @@ function Rig() {
     const dt = Math.min(raw, 1 / 20)
     const e = scrollState.explode
     const k = 1 - Math.exp(-dt * 3)
-    camera.position.lerp(new THREE.Vector3(0, 0.4 + e * 0.6, 7.2 + e * 2.6), k)
-    camera.lookAt(0, 0.1 + e * 0.3, 0)
+    const side = window.innerWidth > 900 ? -1.7 : 0
+    camera.position.lerp(new THREE.Vector3(side * (1 - e * 0.6), 0.4 + e * 0.6, 10 + e * 3), k)
+    camera.lookAt(side * (1 - e * 0.6), 0.1 + e * 0.3, 0)
   })
   return null
 }
 
 export default function SpeakerStage({ reduced, mobile }: { reduced: boolean; mobile: boolean }) {
   return (
-    <Canvas dpr={[1, mobile ? 1.5 : 1.75]} camera={{ position: [0, 0.4, 7.2], fov: 32 }} gl={{ antialias: true, alpha: true }} onPointerMissed={() => getTech().part && setTech({ part: null })}>
+    <Canvas dpr={[1, mobile ? 1.5 : 1.75]} camera={{ position: [-1.7, 0.4, 10], fov: 32 }} gl={{ antialias: true, alpha: true }} onPointerMissed={() => getTech().part && setTech({ part: null })}>
       <PerformanceMonitor />
       <AdaptiveDpr pixelated={false} />
       <ambientLight intensity={0.4} />
