@@ -45,7 +45,7 @@ export const SCENES: Record<string, Stop[]> = {
     {
       at: 0,
       desktop: { x: 1.45, y: -0.05, rx: 0.12, ry: -0.35, rz: 0.06, spin: 1, parallax: 1, camZ: 6.2 },
-      mobile: { x: 0, y: 0.95, scale: 0.72, rx: 0.1, ry: -0.3, spin: 1, parallax: 0.6, camZ: 7 },
+      mobile: { x: 0, y: 1.2, scale: 0.6, rx: 0.1, ry: -0.3, spin: 1, parallax: 0.6, camZ: 7 },
     },
   ],
   craft: [
@@ -89,12 +89,12 @@ export const SCENES: Record<string, Stop[]> = {
     {
       at: 0.34,
       desktop: { x: 0, y: -0.1, rx: 0.32, ry: -1.12, rz: 0.06, scale: 0.8, explode: 1, labels: 1, camZ: 7.6, parallax: 0.2 },
-      mobile: { x: 0, y: 0.3, rx: 0.42, ry: -0.9, scale: 0.5, explode: 1, labels: 1, camZ: 8.6 },
+      mobile: { x: 0, y: 0.3, rx: 0.42, ry: -0.9, scale: 0.5, explode: 1, labels: 0, camZ: 8.6 },
     },
     {
       at: 0.7,
       desktop: { x: 0, y: -0.1, rx: 0.3, ry: -1.35, rz: 0.1, scale: 0.82, explode: 1, labels: 1, camZ: 7.4, parallax: 0.2 },
-      mobile: { x: 0, y: 0.3, rx: 0.3, ry: -1.3, scale: 0.5, explode: 1, labels: 1, camZ: 8.6 },
+      mobile: { x: 0, y: 0.3, rx: 0.3, ry: -1.3, scale: 0.5, explode: 1, labels: 0, camZ: 8.6 },
     },
     {
       at: 1,

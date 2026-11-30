@@ -33,8 +33,9 @@ export default function Movement() {
             <p data-reveal data-delay="0.05" className="font-display mt-4 text-3xl leading-tight font-light sm:text-4xl">
               Every layer, from sapphire to caseback.
             </p>
-            <p data-reveal data-delay="0.1" className="mt-4 hidden text-xs leading-relaxed text-steel sm:block">
-              Hover a component to learn what it does.
+            <p data-reveal data-delay="0.1" className="mt-4 text-xs leading-relaxed text-steel">
+              <span className="hidden sm:inline">Hover</span>
+              <span className="sm:hidden">Tap</span> a component to learn what it does.
             </p>
           </div>
         </div>

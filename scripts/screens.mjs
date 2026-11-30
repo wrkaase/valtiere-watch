@@ -41,7 +41,7 @@ for (const [name, viewport] of [
   console.log(name, 'hidden reveals in view at collection:', vis)
   await page.getByRole('radio', { name: 'Orbis Nuit' }).click({ timeout: 10000 })
   await page.getByRole('radio', { name: /bracelet/i }).click({ timeout: 10000 })
-  await page.waitForTimeout(2200)
+  await page.waitForTimeout(25000) // software WebGL runs at ~1 fps, so GSAP's lag smoothing slows the swap
   await page.screenshot({ path: `screens/${name}-collection-nuit.jpg`, quality: 70 })
   await page.close()
 }

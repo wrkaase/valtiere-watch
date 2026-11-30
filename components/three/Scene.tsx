@@ -63,6 +63,10 @@ function Input() {
         lastT = now
       }
     }
+    const tap = (e: PointerEvent) => {
+      rt.tip.x = e.clientX
+      rt.tip.y = e.clientY
+    }
     const down = (e: PointerEvent) => {
       if (!rt.canDrag) return
       pointerId = e.pointerId
@@ -80,11 +84,13 @@ function Input() {
       document.documentElement.classList.remove('is-dragging')
     }
     window.addEventListener('pointermove', move, { passive: true })
+    window.addEventListener('pointerdown', tap, { passive: true })
     el.addEventListener('pointerdown', down)
     window.addEventListener('pointerup', up)
     window.addEventListener('pointercancel', up)
     return () => {
       window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerdown', tap)
       el.removeEventListener('pointerdown', down)
       window.removeEventListener('pointerup', up)
       window.removeEventListener('pointercancel', up)
