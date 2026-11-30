@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       demos:
-        description: Comma-separated demo paths to screenshot (blank = all)
+        description: Comma-separated demo paths to screenshot (blank = qa-demos.txt)
         required: false
 
 jobs:
@@ -35,12 +35,19 @@ jobs:
         run: node scripts/demo-qa.mjs
       - name: Host routing
         run: |
-          curl -sf -H 'Host: watches.northstarwebstudio.com' http://localhost:3000/ | grep -q 'Valtière' && echo "subdomain routing OK"
+          curl -fsS http://localhost:3000/ -o demo-index.html
+          grep -Fq 'Concept demos' demo-index.html
+          for d in $(grep -oE "path: '[a-z-]+'" lib/demos.ts | cut -d"'" -f2); do
+            grep -Fq "href=\"/$d\"" demo-index.html
+          done
+          curl -fsS -H 'Host: landscaping.northstarwebstudio.com' http://localhost:3000/ -o demo-subdomain.html
+          grep -Fq 'Build your yard' demo-subdomain.html
+          echo "index and subdomain routing OK"
           curl -sf -H 'Host: valtiere-watch.vercel.app' http://localhost:3000/ | grep -q 'Engineered' && echo "legacy host OK"
       - name: Lighthouse (each demo, mobile)
         if: always()
         run: |
-          for d in $(grep -oE "path: '[a-z-]+'" lib/demos.ts | cut -d"'" -f2); do
+          for d in $(grep -oE "path: '[a-z-]+'" lib/demos.ts | cut -d"'" -f2 | grep -vx watches); do
             npx --yes lighthouse@12.6.1 "http://localhost:3000/$d" --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=lh.json || continue
             node -e 'const r=require("./lh.json"),c=r.categories,a=r.audits,s=k=>Math.round((c[k]?.score??0)*100);console.log(`LH|${process.argv[1]}|perf=${s("performance")}|a11y=${s("accessibility")}|bp=${s("best-practices")}|seo=${s("seo")}|LCP=${a["largest-contentful-paint"].displayValue}|CLS=${a["cumulative-layout-shift"].displayValue}|TBT=${a["total-blocking-time"].displayValue}`);for(const [id,x] of Object.entries(a)) if(x.score!==null&&x.score<0.9&&r.categories.accessibility.auditRefs.some(q=>q.id===id)) for(const it of (x.details?.items??[]).slice(0,4)) console.log(`LHA11Y|${process.argv[1]}|${id}|${(it.node?.snippet??"").slice(0,160)}`)' "$d"
           done

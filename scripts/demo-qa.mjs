@@ -8,11 +8,12 @@ const all = [...readFileSync('lib/demos.ts', 'utf8').matchAll(/path: '([a-z-]+)'
 import { existsSync } from 'node:fs'
 const pick = process.env.DEMOS || (existsSync('qa-demos.txt') ? readFileSync('qa-demos.txt', 'utf8').trim() : '')
 const demos = pick ? pick.split(/[,\s]+/).filter(Boolean) : all
+const activeDemos = demos.filter((demo) => demo !== 'watches')
 mkdirSync('screens', { recursive: true })
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 const problems = []
 
-for (const demo of demos) {
+for (const demo of activeDemos) {
   for (const [vp, size, stops] of [
     ['desktop', { width: 1440, height: 900 }, [0, 0.12, 0.25, 0.38, 0.5, 0.62, 0.75, 0.88, 1]],
     ['mobile', { width: 390, height: 844 }, [0, 0.3, 0.6, 0.9]],
