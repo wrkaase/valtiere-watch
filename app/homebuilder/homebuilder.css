@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --color-bone: #f4f1ea;
+  --color-ink: #1f1d1a;
+  --color-clay: #9a5a36;
+}
+html { background: var(--color-bone); color: var(--color-ink); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+.display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; }
+html.js [data-reveal] { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } html.js [data-reveal] { opacity: 1; } }
