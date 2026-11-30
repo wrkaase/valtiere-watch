@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Karla Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Italiana', 'Didot', serif;
+  --color-paper: #f1ede6;
+  --color-ink: #141414;
+}
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+.display { font-family: var(--font-display); font-weight: 400; }
+html.js [data-reveal] { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.js [data-reveal] { opacity: 1; }
+}

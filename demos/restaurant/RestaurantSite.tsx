@@ -35,7 +35,9 @@ export default function RestaurantSite() {
   useEffect(() => {
     setReduced(prefersReducedMotion())
     setGl(canRun3D())
-    setDates(days(14))
+    const ds = days(14)
+    setDates(ds)
+    setDay(Math.max(0, ds.findIndex((d) => d.getDay() > 1)))
     const io = new IntersectionObserver(([e]) => setHeroOn(e.isIntersecting))
     if (hero.current) io.observe(hero.current)
     return () => io.disconnect()
@@ -112,7 +114,8 @@ export default function RestaurantSite() {
               </button>
             ))}
           </div>
-          <ul role="tabpanel" aria-label={tab} className="divide-y divide-ash/10">
+          <div role="tabpanel" aria-label={tab}>
+          <ul className="divide-y divide-ash/10">
             {dishes.map((d) => (
               <li key={d.name} className="group grid grid-cols-[1fr_auto] gap-4 py-6 transition-colors hover:bg-white/[0.02]">
                 <div>
@@ -127,9 +130,10 @@ export default function RestaurantSite() {
                 <p className="serif text-2xl">${d.price}</p>
               </li>
             ))}
-            {dishes.length === 0 && <li className="py-8 text-ash/60">Nothing in this section matches those filters.</li>}
+            {dishes.length === 0 && <li className="py-8 text-ash/70">Nothing in this section matches those filters.</li>}
           </ul>
-          <p className="mt-6 text-xs text-ash/50">Menu and prices are invented for this concept.</p>
+          </div>
+          <p className="mt-6 text-xs text-ash/70">Menu and prices are invented for this concept.</p>
         </div>
       </section>
 
@@ -201,7 +205,7 @@ export default function RestaurantSite() {
                   </button>
                 </div>
                 <p className="mt-8 text-xs tracking-wide text-char/70 uppercase">Date</p>
-                <div className="mt-2 grid grid-cols-7 gap-1.5">
+                <div className="mt-2 grid min-h-[6.5rem] grid-cols-7 gap-1.5">
                   {dates.map((d, i) => {
                     const closed = d.getDay() === 0 || d.getDay() === 1
                     return (
@@ -210,7 +214,6 @@ export default function RestaurantSite() {
                         type="button"
                         disabled={closed}
                         aria-pressed={day === i}
-                        aria-label={`${fmt(d, { weekday: 'long', month: 'long', day: 'numeric' })}${closed ? ', closed' : ''}`}
                         onClick={() => {
                           setDay(i)
                           setSlot(null)
@@ -219,6 +222,7 @@ export default function RestaurantSite() {
                       >
                         <span className="block text-[10px] uppercase">{fmt(d, { weekday: 'short' })}</span>
                         {d.getDate()}
+                        <span className="sr-only">{` ${fmt(d, { month: 'long' })}${closed ? ', closed' : ''}`}</span>
                       </button>
                     )
                   })}
@@ -249,7 +253,7 @@ export default function RestaurantSite() {
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-6 text-sm">
           <p className="serif text-2xl text-ash">Brasa &amp; Sal</p>
           <p>Tue–Sat 17:30–23:00 · Sun–Mon closed</p>
-          <p className="w-full text-xs text-ash/50">Brasa &amp; Sal is a fictional restaurant — a Northstar Web Studio concept project.</p>
+          <p className="w-full text-xs text-ash/70">Brasa &amp; Sal is a fictional restaurant — a Northstar Web Studio concept project.</p>
         </div>
       </footer>
     </div>
