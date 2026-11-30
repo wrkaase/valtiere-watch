@@ -46,7 +46,7 @@ function Land() {
   }, [])
   return (
     <mesh geometry={geo} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-      <meshStandardMaterial color="#8c8a64" roughness={1} />
+      <meshStandardMaterial color="#b3ae88" roughness={1} />
     </mesh>
   )
 }
@@ -64,15 +64,15 @@ export default function Viewer({ reduced, mobile }: { reduced: boolean; mobile: 
       gl={{ antialias: true }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping
-        gl.toneMappingExposure = 0.95
+        gl.toneMappingExposure = 1.15
       }}
     >
       <PerformanceMonitor />
       <AdaptiveDpr pixelated={false} />
       <Sky sunPosition={[-40, 6, 60]} turbidity={6} rayleigh={2.2} mieCoefficient={0.006} mieDirectionalG={0.85} />
-      <fog attach="fog" args={['#d9c3a5', 60, 200]} />
-      <hemisphereLight args={['#ffe9cc', '#5a5440', 0.55]} />
-      <directionalLight position={[-30, 18, 40]} intensity={2.2} color="#ffc98f" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-30} shadow-camera-right={30} shadow-camera-top={30} shadow-camera-bottom={-30} />
+      <fog attach="fog" args={['#e8dccb', 70, 220]} />
+      <hemisphereLight args={['#e4ecf2', '#8a8466', 1.1]} />
+      <directionalLight position={[-30, 18, 40]} intensity={2.4} color="#ffe2bd" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-30} shadow-camera-right={30} shadow-camera-top={30} shadow-camera-bottom={-30} />
       <Land />
       <Building volumes={HOUSE} palette={REAL_PALETTE} highlight={room} explode={explode} />
       <Trees

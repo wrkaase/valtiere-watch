@@ -8,8 +8,8 @@ export type Shot = { pos: [number, number, number]; look: [number, number, numbe
 export const SHOTS: Record<ShotId, Shot> = {
   aerial: { pos: [30, 20, 32], look: [0, 1.5, 0] },
   approach: { pos: [-30, 4.5, 20], look: [-2, 3, 0] },
-  pool: { pos: [-17, 1.8, 18], look: [-1, 2.4, 2] },
-  greatroom: { pos: [-11, 2.2, 11], look: [-4, 1.8, 0] },
+  pool: { pos: [-26, 2.6, 26], look: [-1, 2.6, 2] },
+  greatroom: { pos: [-15, 2.4, 15], look: [-4, 1.8, 0] },
   primary: { pos: [-3, 6.5, 15], look: [-1, 5, -1] },
   plan0: { pos: [0.5, 40, 12], look: [0, 0, 0] },
   plan1: { pos: [0.5, 40, 12], look: [0, 3.5, 0] },

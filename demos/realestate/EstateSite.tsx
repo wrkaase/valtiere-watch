@@ -24,7 +24,6 @@ function Plan({ level }: { level: 0 | 1 }) {
             role="button"
             tabIndex={0}
             aria-pressed={on}
-            aria-label={`${r.name}, ${r.area}`}
             onClick={() => setEstate({ room: on ? null : r.id })}
             onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setEstate({ room: on ? null : r.id }))}
             className="cursor-pointer outline-none"

@@ -7,7 +7,7 @@ import { useFrame } from '@react-three/fiber'
 /* A small, data-driven architecture kit shared by the property, architecture and
    home-builder demos. Each demo supplies its own building and its own look. */
 
-export type Finish = 'stone' | 'plaster' | 'wood' | 'glass' | 'dark' | 'concrete' | 'water' | 'deck' | 'roof' | 'glow'
+export type Finish = 'stone' | 'plaster' | 'wood' | 'glass' | 'dark' | 'concrete' | 'water' | 'deck' | 'roof' | 'glow' | 'feature'
 
 export type Volume = {
   id?: string // room or element id (for highlighting)
@@ -21,9 +21,9 @@ export type Volume = {
 export type Palette = Record<Finish, { color: string; rough: number; metal?: number; opacity?: number; emissive?: string; emissiveIntensity?: number }>
 
 export const REAL_PALETTE: Palette = {
-  stone: { color: '#b9ab94', rough: 0.85 },
-  plaster: { color: '#ece7de', rough: 0.9 },
-  wood: { color: '#8a5f3e', rough: 0.7 },
+  stone: { color: '#c9bca6', rough: 0.85 },
+  plaster: { color: '#f1ede5', rough: 0.9 },
+  wood: { color: '#a77b55', rough: 0.7 },
   glass: { color: '#9fb4bf', rough: 0.05, metal: 0.4, opacity: 0.38 },
   dark: { color: '#2a2b2d', rough: 0.6, metal: 0.4 },
   concrete: { color: '#a7a49f', rough: 0.95 },
@@ -31,6 +31,7 @@ export const REAL_PALETTE: Palette = {
   deck: { color: '#cbbfa9', rough: 0.85 },
   roof: { color: '#3a3b3d', rough: 0.8 },
   glow: { color: '#ffd9a0', rough: 1, emissive: '#ffbf73', emissiveIntensity: 1.4 },
+  feature: { color: '#8a5f3e', rough: 0.6 },
 }
 
 /** "White model" look: every surface in card and balsa, like a physical architect's model. */
@@ -45,9 +46,11 @@ export const MODEL_PALETTE: Palette = {
   deck: { color: '#dcc29c', rough: 0.85 },
   roof: { color: '#e4e0d8', rough: 0.95 },
   glow: { color: '#fff4e2', rough: 1, emissive: '#ffe7c4', emissiveIntensity: 0.35 },
+  feature: { color: '#d9b98f', rough: 0.8 },
 }
 
 const HIGHLIGHT = new THREE.Color('#f0b35a')
+const paletteKey = (p: Palette) => JSON.stringify({ ...p, feature: null })
 
 export default function Building({
   volumes,
@@ -87,11 +90,13 @@ export default function Building({
         m.userData.baseIntensity = p.emissiveIntensity ?? 1
         return m
       }),
-    [volumes, palette],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [volumes, paletteKey(palette)],
   )
   useEffect(() => () => mats.forEach((m) => m.dispose()), [mats])
 
   const groups = useRef<(THREE.Group | null)[]>([])
+  const tmp = useMemo(() => new THREE.Color(), [])
   const live = useRef({ explode: 0, reveal: 1 })
 
   useFrame((_, dt) => {
@@ -109,6 +114,12 @@ export default function Building({
       g.scale.set(1, Math.max(0.0001, t), 1)
       g.visible = t > 0.001
       const m = mats[i]
+      if (v.finish === 'feature') {
+        const f = palette.feature
+        m.color.lerp(tmp.set(f.color), k)
+        m.roughness += (f.rough - m.roughness) * k
+        m.metalness += ((f.metal ?? 0) - m.metalness) * k
+      }
       const on = !!highlight && v.id === highlight
       m.emissive.lerp(on ? HIGHLIGHT : m.userData.baseEmissive, k * 2)
       m.emissiveIntensity += ((on ? 0.45 : m.userData.baseIntensity) - m.emissiveIntensity) * k * 2
