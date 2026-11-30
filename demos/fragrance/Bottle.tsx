@@ -25,10 +25,10 @@ function profile(scale = 1, inset = 0): THREE.Vector2[] {
 }
 
 const SHOTS = {
-  hero: { pos: new THREE.Vector3(0, 1.3, 6.2), look: new THREE.Vector3(0, 1.05, 0) },
-  close: { pos: new THREE.Vector3(1.6, 1.9, 3.1), look: new THREE.Vector3(0, 1.4, 0) },
-  side: { pos: new THREE.Vector3(-3.6, 1.1, 3.6), look: new THREE.Vector3(0, 1, 0) },
-  top: { pos: new THREE.Vector3(0.4, 4.8, 3), look: new THREE.Vector3(0, 1.2, 0) },
+  hero: { pos: new THREE.Vector3(0, 1.5, 10), look: new THREE.Vector3(0, 1.3, 0) },
+  close: { pos: new THREE.Vector3(2.6, 2.1, 6.4), look: new THREE.Vector3(-0.6, 1.4, 0) },
+  side: { pos: new THREE.Vector3(-5, 1.2, 5.5), look: new THREE.Vector3(0.6, 1.1, 0) },
+  top: { pos: new THREE.Vector3(0.6, 6, 5), look: new THREE.Vector3(-0.6, 1.4, 0) },
 }
 
 function Flacon({ reduced }: { reduced: boolean }) {
@@ -51,18 +51,22 @@ function Flacon({ reduced }: { reduced: boolean }) {
 
   const mats = useMemo(
     () => ({
+      // Faceted crystal: reflective, mostly transparent. (Real transmission is costly and needs an opaque backdrop.)
       glass: new THREE.MeshPhysicalMaterial({
-        color: '#ffffff',
-        transmission: 1,
-        thickness: 0.8,
-        roughness: 0.04,
-        ior: 1.52,
+        color: '#f4f1ec',
+        metalness: 0,
+        roughness: 0.03,
+        transparent: true,
+        opacity: 0.22,
         clearcoat: 1,
-        envMapIntensity: 1.4,
-        flatShading: true,
+        clearcoatRoughness: 0.02,
+        envMapIntensity: 2.6,
         specularIntensity: 1,
+        flatShading: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
       }),
-      liquid: new THREE.MeshPhysicalMaterial({ color: '#c9822f', transmission: 0.6, thickness: 1.2, roughness: 0.1, ior: 1.33, transparent: true, opacity: 0.92, attenuationColor: new THREE.Color('#c9822f'), attenuationDistance: 0.8 }),
+      liquid: new THREE.MeshPhysicalMaterial({ color: '#c9822f', roughness: 0.15, clearcoat: 1, transparent: true, opacity: 0.88, emissive: new THREE.Color('#c9822f'), emissiveIntensity: 0.35, flatShading: true }),
       cap: new THREE.MeshPhysicalMaterial({ color: '#d6b26b', metalness: 1, roughness: 0.18, clearcoat: 0.6, flatShading: true }),
       collar: new THREE.MeshPhysicalMaterial({ color: '#2a2320', metalness: 0.6, roughness: 0.35 }),
     }),
@@ -79,7 +83,7 @@ function Flacon({ reduced }: { reduced: boolean }) {
   useFrame((state, raw) => {
     const dt = Math.min(raw, 1 / 20)
     mats.liquid.color.lerp(target.current, 1 - Math.exp(-dt * 3))
-    mats.liquid.attenuationColor.copy(mats.liquid.color)
+    mats.liquid.emissive.copy(mats.liquid.color)
     if (!drag.active) {
       drag.x += drag.v * dt
       drag.v *= Math.exp(-dt * 2.5)
@@ -137,7 +141,7 @@ export default function BottleStage({ reduced, mobile }: { reduced: boolean; mob
   return (
     <Canvas
       dpr={[1, mobile ? 1.5 : 1.75]}
-      camera={{ position: [0, 1.3, 6.2], fov: 32 }}
+      camera={{ position: [0, 1.5, 10], fov: 32 }}
       gl={{ antialias: true, alpha: true }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping
