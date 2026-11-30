@@ -1,6 +1,6 @@
 'use client'
 
-import { scrollToId } from '@/lib/scroll'
+import { scrollToId } from '@/demos/watches/lib/scroll'
 
 export default function ClosingCTA() {
   return (

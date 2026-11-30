@@ -3,7 +3,7 @@
 import { chromium } from 'playwright'
 import { mkdirSync } from 'node:fs'
 
-const URL = process.env.URL ?? 'http://localhost:3000'
+const URL = process.env.URL ?? 'http://localhost:3000/watches'
 mkdirSync('screens', { recursive: true })
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 const errors = []

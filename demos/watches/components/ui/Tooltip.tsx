@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { PARTS } from '@/lib/parts'
-import { rt, useUI } from '@/lib/store'
+import { PARTS } from '@/demos/watches/lib/parts'
+import { rt, useUI } from '@/demos/watches/lib/store'
 
 /** Follows the pointer and names the watch part under it. */
 export default function Tooltip() {

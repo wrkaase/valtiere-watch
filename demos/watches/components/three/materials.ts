@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { Variant } from '@/lib/variants'
+import type { Variant } from '@/demos/watches/lib/variants'
 
 /* Materials are tagged with a `kind` so the whole watch can smoothly re-finish when the
    collection variant changes. Each part clones its materials so hover highlights stay local. */

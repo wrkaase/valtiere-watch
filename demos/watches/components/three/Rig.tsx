@@ -4,8 +4,8 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { measureAnchors, stateAt, freshState, type Anchor, type SceneState } from '@/lib/choreography'
-import { getUI, rt } from '@/lib/store'
+import { measureAnchors, stateAt, freshState, type Anchor, type SceneState } from '@/demos/watches/lib/choreography'
+import { getUI, rt } from '@/demos/watches/lib/store'
 
 const KEYS = Object.keys(freshState()) as (keyof SceneState)[]
 const MOBILE_QUERY = '(max-width: 767px)'

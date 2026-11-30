@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import Monogram from './Monogram'
-import { getUI, setUI, useUI } from '@/lib/store'
+import { getUI, setUI, useUI } from '@/demos/watches/lib/store'
 
 const MIN_MS = 1600
 const MAX_MS = 7000 // never trap the visitor if WebGL is slow or unavailable

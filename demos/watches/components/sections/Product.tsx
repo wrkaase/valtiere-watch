@@ -1,7 +1,7 @@
 'use client'
 
-import { SPECS, variantById } from '@/lib/variants'
-import { useUI } from '@/lib/store'
+import { SPECS, variantById } from '@/demos/watches/lib/variants'
+import { useUI } from '@/demos/watches/lib/store'
 
 export default function Product() {
   const variant = useUI((s) => s.variant)

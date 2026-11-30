@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
-import { setUI } from '@/lib/store'
+import { setUI } from '@/demos/watches/lib/store'
 import Loader from './ui/Loader'
 import Tooltip from './ui/Tooltip'
 import ScrollOrchestrator from './ui/ScrollOrchestrator'

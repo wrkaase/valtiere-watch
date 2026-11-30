@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { useUI } from '@/lib/store'
+import { useUI } from '@/demos/watches/lib/store'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 

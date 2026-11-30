@@ -1,7 +1,7 @@
 'use client'
 
-import Monogram from '@/components/ui/Monogram'
-import { scrollToId } from '@/lib/scroll'
+import Monogram from '@/demos/watches/components/ui/Monogram'
+import { scrollToId } from '@/demos/watches/lib/scroll'
 
 const LINKS = [
   { id: 'craft', label: 'Craft' },

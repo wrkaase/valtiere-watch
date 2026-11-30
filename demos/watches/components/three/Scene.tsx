@@ -6,7 +6,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { AdaptiveDpr, ContactShadows, Environment, Lightformer, PerformanceMonitor, Sparkles } from '@react-three/drei'
 import Rig from './Rig'
 import Watch from './Watch'
-import { rt, setUI, useUI } from '@/lib/store'
+import { rt, setUI, useUI } from '@/demos/watches/lib/store'
 
 /** Studio lighting built from light panels — no HDR download required. */
 function Studio() {

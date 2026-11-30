@@ -1,7 +1,7 @@
 'use client'
 
-import { STRAPS, VARIANTS, variantById } from '@/lib/variants'
-import { setUI, useUI } from '@/lib/store'
+import { STRAPS, VARIANTS, variantById } from '@/demos/watches/lib/variants'
+import { setUI, useUI } from '@/demos/watches/lib/store'
 
 export default function Collection() {
   const variant = useUI((s) => s.variant)

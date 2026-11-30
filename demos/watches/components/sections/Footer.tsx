@@ -1,4 +1,4 @@
-import Monogram from '@/components/ui/Monogram'
+import Monogram from '@/demos/watches/components/ui/Monogram'
 
 export default function Footer() {
   return (

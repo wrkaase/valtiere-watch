@@ -3,8 +3,8 @@
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { useRef } from 'react'
-import { scrollToId } from '@/lib/scroll'
-import { useUI } from '@/lib/store'
+import { scrollToId } from '@/demos/watches/lib/scroll'
+import { useUI } from '@/demos/watches/lib/store'
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null)

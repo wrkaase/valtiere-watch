@@ -1,0 +1,9 @@
+// Registry of concept demos in this app. `path` is the route; on its own subdomain
+// (<path>.northstarwebstudio.com) the middleware serves the same route at "/".
+export type DemoEntry = { path: string; brand: string; industry: string; ready: boolean }
+
+export const DEMOS: DemoEntry[] = [
+  { path: 'watches', brand: 'Valtière', industry: 'Luxury watchmaking', ready: true },
+]
+
+export const DEMO_PATHS = DEMOS.map((d) => d.path)

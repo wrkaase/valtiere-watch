@@ -5,9 +5,9 @@ import * as THREE from 'three'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { Html, RoundedBox } from '@react-three/drei'
 import gsap from 'gsap'
-import { PARTS, PART_ORDER, type PartId } from '@/lib/parts'
-import { getUI, rt, setUI, useUI } from '@/lib/store'
-import { variantById, type StrapId, type VariantId } from '@/lib/variants'
+import { PARTS, PART_ORDER, type PartId } from '@/demos/watches/lib/parts'
+import { getUI, rt, setUI, useUI } from '@/demos/watches/lib/store'
+import { variantById, type StrapId, type VariantId } from '@/demos/watches/lib/variants'
 import {
   bridgeGeometry,
   brushedTexture,
