@@ -1,0 +1,28 @@
+body { margin: 0; }
+.apex { background: #101418; color: #f5f2e9; font-family: 'Barlow', sans-serif; min-height: 100vh; color-scheme: dark; }
+.apex * { box-sizing: border-box; }
+.apex a { color: inherit; }
+.apex :focus-visible { outline: 2px solid #e9ef8a; outline-offset: 5px; }
+.apex-header, .apex-section, .apex-hero { padding-inline: max(5vw, calc((100vw - 70rem)/2)); }
+.apex-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 2rem; padding-block: .75rem; border-bottom: 1px solid #4e575d; }
+.apex-header nav { display: flex; gap: 0 1rem; flex-wrap: wrap; }
+.apex-header a { display: inline-flex; align-items: center; min-height: 44px; }
+.apex-hero { padding-block: clamp(5rem, 13vw, 10rem); background: linear-gradient(115deg, #11171b 23%, #233d44); }
+.apex-kicker { color: #e9ef8a; font-weight: 600; }
+.apex h1, .apex h2 { font: 600 clamp(3rem, 9vw, 8rem)/.95 'Barlow Condensed', sans-serif; margin: .25em 0; }
+.apex h2 { font-size: clamp(2.5rem, 6vw, 5rem); }
+.apex p { max-width: 54ch; line-height: 1.55; }
+.apex-section { padding-block: clamp(3rem, 7vw, 6rem); border-top: 1px solid #4e575d; }
+.apex-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .6rem 1rem; border: 0; background: #e9ef8a; color: #141810 !important; cursor: pointer; font: inherit; font-weight: 600; }
+.apex-packages { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: 1rem; list-style: none; padding: 0; }
+.apex-packages li { border: 1px solid #657077; padding: 1rem; }
+.apex-packages a { display: inline-flex; min-height: 44px; align-items: center; }
+.apex-paint { position: relative; aspect-ratio: 3/1; min-height: 7rem; overflow: hidden; background: repeating-linear-gradient(175deg,#707d80 0 2px,transparent 3px 12px),linear-gradient(150deg,#48545b,#a0a9a8,#414c52); }
+.apex-polished { position: absolute; inset: 0; background: linear-gradient(150deg,#151f26 20%,#223944 48%,#bce0e2 51%,#496572 54%,#172831 80%); }
+.apex-divider { position: absolute; inset-block: 0; border-left: 2px solid #e9ef8a; }
+.apex-comparison { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; margin-top: 1rem; }
+.apex-comparison output { justify-self: end; }
+.apex-comparison input { grid-column: 1/-1; width: 100%; min-height: 44px; margin: 0; accent-color: #e9ef8a; }
+.apex-form { display: grid; gap: 1rem; max-width: 30rem; }
+.apex-form label { display: grid; gap: .35rem; }
+.apex-form input, .apex-form select { min-height: 44px; width: 100%; padding: .55rem; font: inherit; background: #20292e; color: inherit; border: 1px solid #829094; }
