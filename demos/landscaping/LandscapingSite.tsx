@@ -64,18 +64,18 @@ export default function LandscapingSite() {
             </h2>
             <p className="mt-3 max-w-xl text-soil/80">Turn features on and off to see them in the model and in the estimate. Drag to turn the yard.</p>
             <div className="mt-10 grid gap-8 lg:grid-cols-[1.5fr_1fr]">
-              <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-[#eef0e6]" aria-hidden="true">
+              <div className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-3xl bg-[#eef0e6]" aria-hidden="true">
                 {gl ? (
-                  <Yard features={features} reduced={reduced} />
-                ) : gl === false ? (
-                  <ul className="grid h-full grid-cols-3 gap-3 p-6">
+                  <div className="absolute inset-0"><Yard features={features} reduced={reduced} /></div>
+                ) : (
+                  <ul className="absolute inset-0 grid grid-cols-3 gap-2 p-3 sm:gap-3 sm:p-6">
                     {FEATURES.map((f) => (
-                      <li key={f.id} className={`flex items-end rounded-2xl p-3 text-sm transition-opacity ${features[f.id] ? 'bg-moss/80 text-cream' : 'bg-soil/10 opacity-50'}`}>
+                      <li key={f.id} className={`flex items-end rounded-2xl p-3 text-sm transition-opacity ${features[f.id] ? 'bg-moss text-cream' : 'bg-soil/10 text-soil'}`}>
                         {f.name}
                       </li>
                     ))}
                   </ul>
-                ) : null}
+                )}
               </div>
               <div>
                 <fieldset>

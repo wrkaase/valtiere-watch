@@ -17,10 +17,10 @@ function Elevation({ reveal, color }: { reveal: number; color: string }) {
     <svg viewBox="0 0 400 260" className="h-full w-full" aria-hidden="true">
       <rect width="400" height="260" fill="#ece8df" />
       <rect x="40" y="200" width="320" height="14" fill="#a7a49f" />
-      {reveal > 0.3 && <rect x="60" y="110" width="280" height="90" fill={reveal > 0.9 ? color : 'none'} stroke="#8a7a66" strokeWidth="3" strokeDasharray={reveal > 0.9 ? '0' : '6 6'} />}
-      {reveal > 0.6 && <path d="M45 112 L200 50 L355 112 Z" fill="#3a3b3d" />}
-      {reveal > 0.6 && <rect x="110" y="140" width="70" height="45" fill="#9fb4bf" />}
-      {reveal > 0.9 && <rect x="230" y="140" width="40" height="60" fill="#6b5546" />}
+      {reveal >= 0.4 && <rect x="60" y="110" width="280" height="90" fill={reveal >= 0.7 ? color : 'none'} stroke="#8a7a66" strokeWidth="3" strokeDasharray={reveal >= 0.7 ? '0' : '6 6'} />}
+      {reveal >= 0.7 && <path d="M45 112 L200 50 L355 112 Z" fill="#3a3b3d" />}
+      {reveal >= 0.7 && <rect x="110" y="140" width="70" height="45" fill="#9fb4bf" />}
+      {reveal >= 0.95 && <rect x="230" y="140" width="40" height="60" fill="#6b5546" />}
     </svg>
   )
 }
@@ -50,7 +50,7 @@ export default function BuilderSite() {
     return () => st.kill()
   }, [])
 
-  const stage = STAGES.findLast((s) => reveal >= s.at - 0.25) ?? STAGES[0]
+  const stage = STAGES.findLast((s) => reveal >= s.at) ?? STAGES[0]
   const p = PLANS.find((x) => x.id === plan)!
   const color = FINISHES.find((f) => f.id === finish)!.color
 
@@ -83,9 +83,9 @@ export default function BuilderSite() {
               </h2>
               <ol className="mt-4 space-y-3">
                 {STAGES.map((s, i) => (
-                  <li key={s.name} className={`border-l-2 pl-4 transition-opacity ${stage.name === s.name ? 'border-clay opacity-100' : 'border-ink/15 opacity-50'}`}>
+                  <li key={s.name} className={`border-l-2 pl-4 transition-colors ${stage.name === s.name ? 'border-clay' : 'border-ink/15'}`}>
                     <p className="display text-2xl">
-                      {i + 1}. {s.name} <span className="text-sm text-ink/60">· {s.weeks}</span>
+                      {i + 1}. {s.name} <span className="text-sm text-ink/80">· {s.weeks}</span>
                     </p>
                     {stage.name === s.name && <p className="mt-1 text-sm text-ink/75">{s.text}</p>}
                   </li>
