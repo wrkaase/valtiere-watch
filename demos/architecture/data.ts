@@ -5,11 +5,11 @@ import type { Volume } from '@/kit/arch/Building'
 export type Shot = { pos: [number, number, number]; look: [number, number, number] }
 export const SHOTS: Record<string, Shot> = {
   overview: { pos: [26, 24, 26], look: [0, 0, 0] },
-  threshold: { pos: [14, 2.2, 10], look: [4, 1.6, 0] },
-  courtyard: { pos: [3, 14, 12], look: [0, 0, 0] },
-  living: { pos: [-11, 2.4, 9], look: [-5, 1.6, -1] },
-  light: { pos: [-1, 9, 4], look: [-2, 0, -1] },
-  material: { pos: [-6, 2.2, 6.5], look: [-6, 1.8, 0] },
+  threshold: { pos: [20, 3, 14], look: [6, 1.4, 0] },
+  courtyard: { pos: [6, 20, 18], look: [1, 0, 0] },
+  living: { pos: [-14, 3.2, 15], look: [-5, 1.4, -1] },
+  light: { pos: [4, 14, 8], look: [-1.5, 2, -4] },
+  material: { pos: [-2, 4.5, 16], look: [-6.5, 1.4, -2] },
 }
 
 export const CHAPTERS = [

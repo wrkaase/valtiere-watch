@@ -60,7 +60,7 @@ export default function Viewer({ reduced, mobile }: { reduced: boolean; mobile: 
     <Canvas
       shadows={!mobile}
       dpr={[1, mobile ? 1.5 : 1.75]}
-      camera={{ position: [30, 20, 32], fov: 32, near: 0.5, far: 400 }}
+      camera={{ position: [30, 20, 32], fov: 40, near: 0.5, far: 400 }}
       gl={{ antialias: true }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping
