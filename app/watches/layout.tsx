@@ -7,6 +7,7 @@ import '@fontsource/cormorant-garamond/500.css'
 import '@fontsource-variable/inter'
 import './watches.css'
 import { conceptMetadata } from '@/lib/demo'
+import ConceptBadge from '@/kit/ConceptBadge'
 
 export const metadata: Metadata = conceptMetadata({
   title: 'Valtière — Engineered for Time',
@@ -16,5 +17,10 @@ export const metadata: Metadata = conceptMetadata({
 export const viewport: Viewport = { themeColor: '#07080a' }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <div className="font-sans font-light">{children}</div>
+  return (
+    <div className="font-sans font-light">
+      {children}
+      <ConceptBadge />
+    </div>
+  )
 }

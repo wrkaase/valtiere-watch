@@ -5,7 +5,7 @@ import { DEMO_PATHS } from '@/lib/demos'
 const LEGACY: Record<string, string> = { 'valtiere-watch.vercel.app': 'watches' }
 
 /** Serves each demo at the root of its own subdomain, e.g. watches.northstarwebstudio.com → /watches. */
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const host = (req.headers.get('host') ?? '').split(':')[0].toLowerCase()
   let demo = LEGACY[host]
   const m = host.match(/^([a-z0-9-]+)\.northstarwebstudio\.com$/)

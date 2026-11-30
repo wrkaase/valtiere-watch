@@ -4,30 +4,46 @@ on:
   push:
     branches: ['**']
   pull_request:
+  workflow_dispatch:
+    inputs:
+      demos:
+        description: Comma-separated demo paths to screenshot (blank = all)
+        required: false
 
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm run typecheck
       - run: npm run build
-      - name: Smoke test + screenshots
+      - name: Start server
+        run: (npm start > server.log 2>&1 &) && npx --yes wait-on@8 http://localhost:3000
+      - name: Install browser
         run: |
-          npx --yes playwright@1.52.0 install --with-deps chromium
-          npm i --no-save playwright@1.52.0
-          (npm start &) && npx --yes wait-on@8 http://localhost:3000
-          node scripts/screens.mjs
-      - uses: actions/upload-artifact@v4
+          npx --yes playwright@1.52.0 install --with-deps chromium > /dev/null
+          npm i --no-save playwright@1.52.0 > /dev/null
+      - name: Demo QA + screenshots
+        env:
+          DEMOS: ${{ github.event.inputs.demos || vars.QA_DEMOS }}
+        run: node scripts/demo-qa.mjs
+      - name: Host routing
+        run: |
+          curl -sf -H 'Host: watches.northstarwebstudio.com' http://localhost:3000/ | grep -q 'Valtière' && echo "subdomain routing OK"
+          curl -sf -H 'Host: valtiere-watch.vercel.app' http://localhost:3000/ | grep -q 'Engineered' && echo "legacy host OK"
+      - name: Lighthouse (each demo, mobile)
         if: always()
-        with:
-          name: screenshots
-          path: screens/
-      - name: Dump screenshots (base64)
+        run: |
+          for d in $(grep -oE "path: '[a-z-]+'" lib/demos.ts | cut -d"'" -f2); do
+            npx --yes lighthouse@12.6.1 "http://localhost:3000/$d" --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=lh.json || continue
+            node -e 'const r=require("./lh.json"),c=r.categories,a=r.audits,s=k=>Math.round((c[k]?.score??0)*100);console.log(`LH|${process.argv[1]}|perf=${s("performance")}|a11y=${s("accessibility")}|bp=${s("best-practices")}|seo=${s("seo")}|LCP=${a["largest-contentful-paint"].displayValue}|CLS=${a["cumulative-layout-shift"].displayValue}|TBT=${a["total-blocking-time"].displayValue}`);for(const [id,x] of Object.entries(a)) if(x.score!==null&&x.score<0.9&&r.categories.accessibility.auditRefs.some(q=>q.id===id)) for(const it of (x.details?.items??[]).slice(0,4)) console.log(`LHA11Y|${process.argv[1]}|${id}|${(it.node?.snippet??"").slice(0,160)}`)' "$d"
+          done
+      - name: Dump screenshots
         if: always()
         run: for f in screens/*.jpg; do echo "===SHOT $f"; base64 -w0 "$f"; echo; done
