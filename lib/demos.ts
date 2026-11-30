@@ -12,6 +12,7 @@ export const DEMOS: DemoEntry[] = [
   { path: 'restaurant', brand: 'Brasa & Sal', industry: 'Restaurant', ready: true },
   { path: 'fashion', brand: 'OSTRA', industry: 'Fashion', ready: true },
   { path: 'technology', brand: 'VOLL', industry: 'Consumer technology', ready: true },
+  { path: 'hotel', brand: 'Kalla', industry: 'Boutique hotel', ready: true },
 ]
 
 export const DEMO_PATHS = DEMOS.map((d) => d.path)
