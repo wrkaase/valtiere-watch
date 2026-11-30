@@ -14,7 +14,11 @@ function days(n: number) {
   const out: Date[] = []
   const base = new Date()
   base.setHours(12, 0, 0, 0)
-  for (let i = 0; i < n; i++) out.push(new Date(base.getTime() + i * 86400000))
+  for (let i = 0; i < n; i++) {
+    const date = new Date(base)
+    date.setDate(base.getDate() + i)
+    out.push(date)
+  }
   return out
 }
 
@@ -205,7 +209,7 @@ export default function RestaurantSite() {
                   </button>
                 </div>
                 <p className="mt-8 text-xs tracking-wide text-char/70 uppercase">Date</p>
-                <div className="mt-2 grid min-h-[6.5rem] grid-cols-7 gap-1.5">
+                <div className="mt-2 grid h-[6.5rem] grid-cols-7 grid-rows-2 gap-1.5">
                   {dates.map((d, i) => {
                     const closed = d.getDay() === 0 || d.getDay() === 1
                     return (
@@ -229,7 +233,7 @@ export default function RestaurantSite() {
                 </div>
               </div>
               <div>
-                <p className="text-xs tracking-wide text-char/70 uppercase">Time · {fmt(dates[day], { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+                <p className="text-xs tracking-wide text-char/70 uppercase">Time <span className="inline-block min-w-[12ch]">{dates[day] && `· ${fmt(dates[day], { weekday: 'long', month: 'long', day: 'numeric' })}`}</span></p>
                 <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5">
                   {TIMES.map((t, i) => {
                     const ok = !!dates[day] && available(day, i, party) && dates[day].getDay() > 1
