@@ -2,7 +2,7 @@
   "name": "valtiere-watch",
   "version": "1.0.0",
   "private": true,
-  "description": "Valtière — cinematic 3D concept website for a fictional luxury watchmaker.",
+  "description": "Valti\u00e8re \u2014 cinematic 3D concept website for a fictional luxury watchmaker.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.2.6",
+    "@fontsource/cormorant-garamond": "^5.2.6",
     "@gsap/react": "^2.1.2",
     "@react-three/drei": "^10.0.6",
     "@react-three/fiber": "^9.1.2",
