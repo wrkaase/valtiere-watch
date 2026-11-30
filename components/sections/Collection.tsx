@@ -29,7 +29,7 @@ export default function Collection() {
 
       <div className="absolute inset-x-0 bottom-0 px-6 pb-10 sm:px-10 sm:pb-14">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-7 md:flex-row md:items-end md:justify-between">
-          <fieldset data-reveal className="pointer-events-auto">
+          <fieldset className="pointer-events-auto">
             <legend className="mb-3 text-center text-[0.62rem] tracking-[0.32em] text-steel uppercase md:text-left">Finish</legend>
             <div className="flex gap-3" role="radiogroup" aria-label="Finish">
               {VARIANTS.map((opt) => {
@@ -54,13 +54,13 @@ export default function Collection() {
             </div>
           </fieldset>
 
-          <p data-reveal className="hidden items-center gap-3 text-[0.62rem] tracking-[0.32em] text-steel uppercase md:flex" aria-hidden="true">
+          <p className="hidden items-center gap-3 text-[0.62rem] tracking-[0.32em] text-steel uppercase md:flex" aria-hidden="true">
             <span className="block h-px w-8 bg-steel/50" />
             Drag the watch to rotate
             <span className="block h-px w-8 bg-steel/50" />
           </p>
 
-          <fieldset data-reveal className="pointer-events-auto">
+          <fieldset className="pointer-events-auto">
             <legend className="mb-3 text-center text-[0.62rem] tracking-[0.32em] text-steel uppercase md:text-right">Strap</legend>
             <div className="flex border border-white/15" role="radiogroup" aria-label="Strap">
               {STRAPS.map((opt) => {

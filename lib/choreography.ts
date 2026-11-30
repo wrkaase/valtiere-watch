@@ -88,7 +88,7 @@ export const SCENES: Record<string, Stop[]> = {
     },
     {
       at: 0.34,
-      desktop: { x: 0, y: -0.1, rx: 0.42, ry: -0.95, rz: 0.08, scale: 0.82, explode: 1, labels: 1, camZ: 7.6, parallax: 0.2 },
+      desktop: { x: 0, y: -0.1, rx: 0.32, ry: -1.12, rz: 0.06, scale: 0.8, explode: 1, labels: 1, camZ: 7.6, parallax: 0.2 },
       mobile: { x: 0, y: 0.3, rx: 0.42, ry: -0.9, scale: 0.5, explode: 1, labels: 1, camZ: 8.6 },
     },
     {
@@ -105,8 +105,8 @@ export const SCENES: Record<string, Stop[]> = {
   collection: [
     {
       at: 0,
-      desktop: { x: 0, y: 0.25, rx: 0.08, ry: -0.2, scale: 1.0, camZ: 6.4, drag: 1, parallax: 0.2, spin: 0.35 },
-      mobile: { x: 0, y: 0.85, rx: 0.08, ry: -0.2, scale: 0.7, camZ: 7.6, drag: 1, spin: 0.35 },
+      desktop: { x: 0, y: -0.12, rx: 0.08, ry: -0.2, scale: 0.86, camZ: 6.4, drag: 1, parallax: 0.2, spin: 0.35 },
+      mobile: { x: 0, y: 0.1, rx: 0.08, ry: -0.2, scale: 0.62, camZ: 7.6, drag: 1, spin: 0.35 },
     },
   ],
   heritage: [

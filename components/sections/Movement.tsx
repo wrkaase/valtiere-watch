@@ -25,9 +25,8 @@ export default function Movement() {
 
       {/* 2 — exploded */}
       <div className="relative flex h-svh min-h-[620px] items-end pb-12 sm:pb-16">
-        <div className="scrim-bottom absolute inset-x-0 bottom-0 h-[38%]" />
         <div className="relative w-full px-6 sm:px-10 lg:px-20">
-          <div className="max-w-sm">
+          <div className="max-w-sm bg-ink/55 p-5 backdrop-blur-sm sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
             <p data-reveal className="eyebrow">
               Exploded view
             </p>
@@ -43,8 +42,7 @@ export default function Movement() {
 
       {/* 3 — the numbers */}
       <div className="relative flex h-svh min-h-[620px] items-end pb-12 sm:pb-16">
-        <div className="scrim-bottom absolute inset-x-0 bottom-0 h-[42%]" />
-        <dl className="relative grid w-full grid-cols-2 gap-x-6 gap-y-8 px-6 sm:px-10 md:grid-cols-4 lg:px-20">
+        <dl className="relative mx-6 grid w-[calc(100%-3rem)] grid-cols-2 bg-ink/60 px-5 py-6 backdrop-blur-sm sm:mx-10 sm:w-[calc(100%-5rem)] lg:mx-20 lg:w-[calc(100%-10rem)] lg:px-8 gap-x-6 gap-y-8 md:grid-cols-4">
           {STATS.map((s, i) => (
             <div key={s.label} data-reveal data-delay={String(i * 0.06)} className="border-t border-white/10 pt-5">
               <dt className="text-[0.62rem] tracking-[0.32em] text-steel uppercase">{s.label}</dt>

@@ -85,19 +85,44 @@ function Part({ id, order, children }: { id: PartId; order: number; children: Re
   return (
     <group ref={ref} onPointerOver={over} onPointerOut={out}>
       {children}
-      <Html position={info.labelAt} zIndexRange={[20, 10]} style={{ pointerEvents: 'none' }}>
-        <div
-          ref={label}
-          aria-hidden="true"
-          className={`flex items-center gap-3 whitespace-nowrap ${info.side === 'left' ? 'flex-row-reverse' : ''}`}
-          style={{ opacity: 0, visibility: 'hidden', transform: `translateY(-50%) ${info.side === 'left' ? 'translateX(-100%)' : ''}` }}
-        >
-          <span className="block h-1.5 w-1.5 rounded-full bg-[#dcc394] shadow-[0_0_12px_#dcc394]" />
-          <span className="block h-px w-10 bg-gradient-to-r from-[#dcc394] to-transparent sm:w-16" />
-          <span className="font-display text-sm tracking-[0.18em] text-[#f1ece2] uppercase sm:text-base">{info.name}</span>
-        </div>
-      </Html>
+      {info.side !== 'none' && (
+        <Html position={info.labelAt} zIndexRange={[20, 10]} style={{ pointerEvents: 'none' }}>
+          <div ref={label} aria-hidden="true" style={{ opacity: 0, visibility: 'hidden' }}>
+            <Callout name={info.name} side={info.side} lift={info.lift} />
+          </div>
+        </Html>
+      )}
     </group>
+  )
+}
+
+function Callout({ name, side, lift }: { name: string; side: 'up' | 'down' | 'right'; lift: number }) {
+  const text = (
+    <span className="font-display block text-xs tracking-[0.14em] whitespace-nowrap text-[#f1ece2] uppercase sm:text-sm">{name}</span>
+  )
+  const dot = <span className="block h-1.5 w-1.5 shrink-0 rounded-full bg-[#dcc394] shadow-[0_0_10px_#dcc394]" />
+  if (side === 'right') {
+    return (
+      <div className="flex -translate-y-1/2 items-center gap-2">
+        {dot}
+        <span className="block h-px w-8 bg-gradient-to-r from-[#dcc394] to-transparent" />
+        {text}
+      </div>
+    )
+  }
+  const line = <span className="block w-px bg-gradient-to-b from-transparent to-[#dcc394]" style={{ height: lift }} />
+  return side === 'up' ? (
+    <div className="flex -translate-x-1/2 -translate-y-full flex-col items-center gap-1.5">
+      {text}
+      {line}
+      {dot}
+    </div>
+  ) : (
+    <div className="flex -translate-x-1/2 flex-col items-center gap-1.5">
+      {dot}
+      <span className="block w-px bg-gradient-to-t from-transparent to-[#dcc394]" style={{ height: lift }} />
+      {text}
+    </div>
   )
 }
 
