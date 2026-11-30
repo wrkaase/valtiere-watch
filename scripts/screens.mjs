@@ -16,7 +16,10 @@ for (const [name, viewport] of [
   page.on('pageerror', (e) => errors.push(`${name}: ${e.message}`))
   page.on('console', (m) => m.type() === 'error' && errors.push(`${name} console: ${m.text()}`))
   await page.goto(URL, { waitUntil: 'networkidle' })
-  await page.waitForFunction(() => !document.querySelector('[role=status][aria-label=Loading]'), null, { timeout: 15000 })
+  await page.waitForFunction(() => !document.querySelector('[role=status][aria-label=Loading]'), null, { timeout: 90000 }).catch((e) => {
+    console.error(errors.join('\n'))
+    throw e
+  })
   await page.waitForTimeout(1800)
   const ids = ['top', 'craft', 'movement', 'collection', 'heritage', 'specifications', 'reserve']
   for (const id of ids) {
@@ -27,7 +30,7 @@ for (const [name, viewport] of [
         const top = el.getBoundingClientRect().top + scrollY
         scrollTo(0, top + f * Math.max(0, el.offsetHeight - innerHeight))
       }, [id, f])
-      await page.waitForTimeout(1600)
+      await page.waitForTimeout(2500)
       await page.screenshot({ path: `screens/${name}-${id}-${Math.round(f * 100)}.jpg`, quality: 70 })
     }
   }

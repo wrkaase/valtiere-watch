@@ -26,11 +26,14 @@ export default function Loader() {
     }
   }, [])
 
-  // Fake-but-honest progress: creeps until the scene reports ready, then completes.
+  // Progress creeps toward 90% while the scene loads, then completes. Time-based so a slow GPU can't stall it.
   useEffect(() => {
     let raf = 0
-    const tick = () => {
-      setProgress((p) => (ready ? Math.min(1, p + 0.06) : Math.min(0.9, p + (0.9 - p) * 0.02)))
+    let last = performance.now()
+    const tick = (now: number) => {
+      const dt = Math.min(0.25, (now - last) / 1000)
+      last = now
+      setProgress((p) => (ready ? Math.min(1, p + dt * 2.5) : Math.min(0.9, p + (0.9 - p) * dt * 1.2)))
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
@@ -49,7 +52,7 @@ export default function Loader() {
     { scope: root },
   )
 
-  const done = ready && minElapsed && progress >= 1
+  const done = ready && minElapsed && progress >= 0.999
   useGSAP(
     () => {
       if (!done) return
