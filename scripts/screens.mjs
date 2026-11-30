@@ -28,7 +28,7 @@ for (const [name, viewport] of [
         scrollTo(0, top + f * Math.max(0, el.offsetHeight - innerHeight))
       }, [id, f])
       await page.waitForTimeout(1600)
-      await page.screenshot({ path: `screens/${name}-${id}-${Math.round(f * 100)}.png` })
+      await page.screenshot({ path: `screens/${name}-${id}-${Math.round(f * 100)}.jpg`, quality: 70 })
     }
   }
   // variant switch
@@ -37,7 +37,7 @@ for (const [name, viewport] of [
   await page.getByRole('radio', { name: 'Orbis Nuit' }).click()
   await page.getByRole('radio', { name: /bracelet/i }).click()
   await page.waitForTimeout(2200)
-  await page.screenshot({ path: `screens/${name}-collection-nuit.png` })
+  await page.screenshot({ path: `screens/${name}-collection-nuit.jpg`, quality: 70 })
   await page.close()
 }
 await browser.close()
