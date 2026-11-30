@@ -6,6 +6,7 @@
   --color-paper: #eceae5;
   --color-graphite: #1b1c1e;
   --color-signal: #e2531d;
+  --color-signal-ink: #a83a0f; /* small text on paper: 5:1 */
 }
 
 html {

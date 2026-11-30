@@ -4,10 +4,20 @@ import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { RoundedBox } from '@react-three/drei'
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { INTERIORS, PAINTS } from './data'
 import { useCar } from './store'
 
 /* Procedural coupe. Lengths in metres-ish; the car faces −X. */
+
+/** Extrusions are non-indexed, which shades flat. Weld vertices so the paint reflects smoothly. */
+function smooth(g: THREE.BufferGeometry) {
+  g.deleteAttribute('normal')
+  g.deleteAttribute('uv')
+  const m = mergeVertices(g, 1e-4)
+  m.computeVertexNormals()
+  return m
+}
 
 function bodyGeometry() {
   const s = new THREE.Shape()
@@ -22,10 +32,9 @@ function bodyGeometry() {
   s.lineTo(1.6, 0.9) // beltline
   s.bezierCurveTo(2.1, 0.92, 2.3, 0.9, 2.36, 0.82) // ducktail
   s.bezierCurveTo(2.42, 0.64, 2.38, 0.4, 2.28, 0.3)
-  const g = new THREE.ExtrudeGeometry(s, { depth: 1.62, bevelEnabled: true, bevelSize: 0.16, bevelThickness: 0.2, bevelSegments: 10, curveSegments: 48 })
-  g.translate(0, 0, -0.81)
-  g.computeVertexNormals()
-  return g
+  const g = new THREE.ExtrudeGeometry(s, { depth: 1.66, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.14, bevelSegments: 10, curveSegments: 64 })
+  g.translate(0, 0, -0.83)
+  return smooth(g)
 }
 
 function cabinGeometry() {
@@ -34,10 +43,9 @@ function cabinGeometry() {
   s.bezierCurveTo(-0.55, 1.08, -0.2, 1.26, 0.25, 1.28) // windshield → roof
   s.bezierCurveTo(0.8, 1.29, 1.2, 1.18, 1.95, 0.9) // fastback
   s.lineTo(-0.95, 0.84)
-  const g = new THREE.ExtrudeGeometry(s, { depth: 1.18, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.14, bevelSegments: 8, curveSegments: 36 })
-  g.translate(0, 0, -0.59)
-  g.computeVertexNormals()
-  return g
+  const g = new THREE.ExtrudeGeometry(s, { depth: 1.06, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.16, bevelSegments: 8, curveSegments: 48 })
+  g.translate(0, 0, -0.53)
+  return smooth(g)
 }
 
 function Wheel({ x, z, forged, tireMat, rimMat, capMat, caliperMat }: { x: number; z: number; forged: boolean; tireMat: THREE.Material; rimMat: THREE.Material; capMat: THREE.Material; caliperMat: THREE.Material }) {
@@ -53,7 +61,7 @@ function Wheel({ x, z, forged, tireMat, rimMat, capMat, caliperMat }: { x: numbe
       </mesh>
       <group ref={spin}>
         <mesh material={tireMat} castShadow>
-          <torusGeometry args={[0.33, 0.12, 20, 64]} />
+          <torusGeometry args={[0.36, 0.09, 20, 64]} />
         </mesh>
         <mesh material={rimMat} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.3, 0.3, 0.2, 48, 1, true]} />
@@ -130,7 +138,7 @@ export default function Car({ cabinVisible }: { cabinVisible: boolean }) {
       trimDark: new THREE.MeshStandardMaterial({ color: '#101113', metalness: 0.3, roughness: 0.6 }),
       tire: new THREE.MeshStandardMaterial({ color: '#141414', roughness: 0.85 }),
       rim: new THREE.MeshPhysicalMaterial({ color: '#b9bcc0', metalness: 1, roughness: 0.22, envMapIntensity: 1.3 }),
-      cap: new THREE.MeshPhysicalMaterial({ color: '#2a2c30', metalness: 0.8, roughness: 0.3 }),
+      cap: new THREE.MeshPhysicalMaterial({ color: '#3a3d42', metalness: 0.9, roughness: 0.25, envMapIntensity: 1.4 }),
       caliper: new THREE.MeshStandardMaterial({ color: '#e2531d', roughness: 0.4 }),
       ledFront: new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#f4f7ff', emissiveIntensity: 2.5 }),
       ledRear: new THREE.MeshStandardMaterial({ color: '#ff3a2a', emissive: '#ff2a1a', emissiveIntensity: 2.2 }),
@@ -169,6 +177,12 @@ export default function Car({ cabinVisible }: { cabinVisible: boolean }) {
       <mesh material={mats.trimDark} position={[0, 0.26, 0]}>
         <boxGeometry args={[4.3, 0.1, 1.86]} />
       </mesh>
+      {/* the single shoulder line, both sides */}
+      {[0.99, -0.99].map((z) => (
+        <mesh key={z} material={mats.rim} position={[0.05, 0.8, z]}>
+          <boxGeometry args={[3.9, 0.012, 0.012]} />
+        </mesh>
+      ))}
       {/* light bars */}
       <mesh material={mats.ledFront} position={[-2.41, 0.6, 0]}>
         <boxGeometry args={[0.02, 0.025, 1.6]} />

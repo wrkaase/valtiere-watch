@@ -156,7 +156,7 @@ export default function AutomotiveSite() {
         {/* Design */}
         <section id="design" data-view="design" className="flex min-h-[130svh] items-start px-5 pt-28 sm:px-10">
           <div className="max-w-sm">
-            <p data-reveal className="mono text-xs text-signal">01 — Design</p>
+            <p data-reveal className="mono text-xs text-signal-ink">01 — Design</p>
             <h2 data-reveal className="wide mt-4 text-5xl leading-[0.9] sm:text-6xl">ONE LINE.</h2>
             <p data-reveal className="mt-5 text-base text-graphite/80">
               A single unbroken shoulder runs from the light bar to the ducktail. No vents that don’t breathe, no creases that don’t work.
@@ -166,11 +166,11 @@ export default function AutomotiveSite() {
 
         {/* Performance */}
         <section id="performance" data-view="front" className="flex min-h-[130svh] flex-col justify-end px-5 pb-16 sm:px-10">
-          <p data-reveal className="mono text-xs text-signal">02 — Performance</p>
+          <p data-reveal className="mono text-xs text-signal-ink">02 — Performance</p>
           <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-graphite/10 bg-graphite/10 md:grid-cols-4">
             {SPECS.map((s, i) => (
               <div key={s.k} data-reveal data-delay={String(i * 0.06)} className="bg-paper/85 p-5 backdrop-blur sm:p-7">
-                <dt className="mono text-[11px] text-graphite/60">{s.k}</dt>
+                <dt className="mono text-[11px] text-graphite/75">{s.k}</dt>
                 <dd className="wide mt-3 text-5xl sm:text-6xl">
                   {s.v}
                   <span className="ml-1 text-lg text-signal">{s.u}</span>
@@ -178,7 +178,7 @@ export default function AutomotiveSite() {
               </div>
             ))}
           </dl>
-          <p className="mono mt-3 text-[10px] text-graphite/50">Figures are invented for this concept.</p>
+          <p className="mono mt-3 text-[10px] text-graphite/70">Figures are invented for this concept.</p>
         </section>
 
         {/* Rear view interlude */}
@@ -192,10 +192,10 @@ export default function AutomotiveSite() {
         <section id="configure" data-view="config" className="relative min-h-[150svh]">
           <div className="sticky top-0 flex min-h-svh flex-col justify-end px-5 pb-8 sm:px-10">
             <div className="pointer-events-auto rounded-2xl border border-graphite/10 bg-paper/85 p-5 backdrop-blur-md sm:max-w-md sm:p-6">
-              <p className="mono text-xs text-signal">03 — Configure</p>
+              <p className="mono text-xs text-signal-ink">03 — Configure</p>
               <h2 className="wide mt-2 text-3xl">YOUR STRATA</h2>
               <fieldset className="mt-5">
-                <legend className="mono text-[11px] text-graphite/60">Paint · {paintName}</legend>
+                <legend className="mono text-[11px] text-graphite/75">Paint · {paintName}</legend>
                 <div className="mt-2 flex gap-2" role="radiogroup" aria-label="Paint">
                   {PAINTS.map((p) => (
                     <button
@@ -212,7 +212,7 @@ export default function AutomotiveSite() {
                 </div>
               </fieldset>
               <fieldset className="mt-5">
-                <legend className="mono text-[11px] text-graphite/60">Wheels</legend>
+                <legend className="mono text-[11px] text-graphite/75">Wheels</legend>
                 <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Wheels">
                   {WHEELS.map((w) => (
                     <button key={w.id} type="button" role="radio" aria-checked={wheel === w.id} onClick={() => setCar({ wheel: w.id })} className={`${opt} ${wheel === w.id ? 'border-graphite bg-graphite text-paper' : 'border-graphite/25'}`}>
@@ -222,7 +222,7 @@ export default function AutomotiveSite() {
                 </div>
               </fieldset>
               <fieldset className="mt-5">
-                <legend className="mono text-[11px] text-graphite/60">Interior</legend>
+                <legend className="mono text-[11px] text-graphite/75">Interior</legend>
                 <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Interior">
                   {INTERIORS.map((w) => (
                     <button key={w.id} type="button" role="radio" aria-checked={interior === w.id} onClick={() => setCar({ interior: w.id })} className={`${opt} ${interior === w.id ? 'border-graphite bg-graphite text-paper' : 'border-graphite/25'}`}>
@@ -238,7 +238,7 @@ export default function AutomotiveSite() {
                   </button>
                 ))}
               </div>
-              <p className="mono mt-3 hidden text-[10px] text-graphite/50 sm:block">Drag the car to turn it.</p>
+              <p className="mono mt-3 hidden text-[10px] text-graphite/70 sm:block">Drag the car to turn it.</p>
             </div>
           </div>
         </section>
@@ -246,7 +246,7 @@ export default function AutomotiveSite() {
         {/* Interior */}
         <section id="interior" data-view="interior" className="flex min-h-[130svh] items-end px-5 pb-16 sm:px-10">
           <div className="max-w-md rounded-2xl bg-paper/85 p-6 backdrop-blur">
-            <p data-reveal className="mono text-xs text-signal">04 — Interior</p>
+            <p data-reveal className="mono text-xs text-signal-ink">04 — Interior</p>
             <h2 data-reveal className="wide mt-3 text-4xl leading-[0.95]">QUIET, BY DESIGN.</h2>
             <p data-reveal className="mt-4 text-graphite/80">
               Wool, walnut and one long screen that disappears when you don’t need it. Everything you touch is real material.
@@ -258,7 +258,7 @@ export default function AutomotiveSite() {
         <section id="reserve" data-view="hero" className="bg-paper px-5 py-24 sm:px-10">
           <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
             <div>
-              <p className="mono text-xs text-signal">05 — Test drive</p>
+              <p className="mono text-xs text-signal-ink">05 — Test drive</p>
               <h2 className="wide mt-3 text-5xl leading-[0.9]">DRIVE IT FIRST.</h2>
               <p className="mt-5 max-w-sm text-graphite/80">
                 Request a test drive of the {paintName} Strata you configured. A Halden specialist would be in touch to arrange a time.
@@ -278,14 +278,14 @@ export default function AutomotiveSite() {
                     ['city', 'Nearest city', 'text', 'address-level2'],
                   ].map(([id, l, t, ac]) => (
                     <label key={id} className="block">
-                      <span className="mono text-[11px] text-graphite/60">{l}</span>
+                      <span className="mono text-[11px] text-graphite/75">{l}</span>
                       <input required name={id} type={t} autoComplete={ac} className="mt-1 block w-full border-b border-graphite/25 bg-transparent py-3 text-lg outline-none focus:border-signal" />
                     </label>
                   ))}
                   <button type="submit" className="mt-4 rounded-full bg-graphite px-7 py-3.5 text-xs uppercase tracking-[0.18em] text-paper hover:bg-signal">
                     Request test drive
                   </button>
-                  <p id="demo-note" className="mono text-[10px] text-graphite/50">
+                  <p id="demo-note" className="mono text-[10px] text-graphite/70">
                     Demo form — submissions aren’t sent or stored.
                   </p>
                 </>
@@ -298,7 +298,7 @@ export default function AutomotiveSite() {
       <footer className="relative z-10 border-t border-graphite/10 bg-paper px-5 py-10 pb-16 sm:px-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <span className="wide tracking-[0.3em]">HALDEN</span>
-          <p className="mono text-[11px] text-graphite/60">Halden is a fictional brand — a Northstar Web Studio concept project.</p>
+          <p className="mono text-[11px] text-graphite/75">Halden is a fictional brand — a Northstar Web Studio concept project.</p>
         </div>
       </footer>
     </div>

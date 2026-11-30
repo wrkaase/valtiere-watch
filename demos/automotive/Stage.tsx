@@ -12,11 +12,11 @@ type Shot = { pos: [number, number, number]; look: [number, number, number]; tur
 
 // Camera "shots" for each view. `turn` is the car's yaw; `spin` is idle turntable speed.
 const SHOTS: Record<ViewId, Shot> = {
-  hero: { pos: [5.2, 1.5, 5.6], look: [0, 0.55, 0], turn: -0.35, spin: 0.05, fov: 32 },
-  design: { pos: [0, 0.85, 8.4], look: [0, 0.6, 0], turn: 0, spin: 0, fov: 30 },
-  front: { pos: [-6.2, 1.05, 2.2], look: [0, 0.6, 0], turn: 0, spin: 0, fov: 30 },
-  rear: { pos: [5.8, 1.5, -2.6], look: [0, 0.6, 0], turn: 0, spin: 0, fov: 30 },
-  config: { pos: [5.4, 2.3, 5.2], look: [0, 0.5, 0], turn: -0.6, spin: 0.08, fov: 30 },
+  hero: { pos: [6.2, 1.7, 6.6], look: [0, 0.75, 0], turn: -0.35, spin: 0.05, fov: 32 },
+  design: { pos: [-1.2, 0.9, 11.5], look: [-1.2, 0.55, 0], turn: 0, spin: 0, fov: 28 },
+  front: { pos: [-7.4, 1.2, 2.8], look: [0, 0.8, 0], turn: 0, spin: 0, fov: 30 },
+  rear: { pos: [7.2, 1.7, -3.4], look: [0, 0.7, 1.2], turn: 0, spin: 0, fov: 30 },
+  config: { pos: [6.8, 2.6, 7.2], look: [-1.3, 0.4, 1.3], turn: -0.6, spin: 0.08, fov: 30 },
   interior: { pos: [0.62, 1.02, 0.34], look: [-1.6, 0.8, 0.22], turn: 0, spin: 0, fov: 58 },
 }
 const MOBILE_PULL = 1.35
