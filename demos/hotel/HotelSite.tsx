@@ -115,12 +115,12 @@ export default function HotelSite() {
             <h2 id="place-title" className="display text-5xl sm:text-6xl">
               The coast
             </h2>
-            <p className="mt-4 max-w-md text-sand/80">A fishing village, a cliff path and a cove you can only reach on foot. Select a place on the map.</p>
+            <p className="mt-4 max-w-md text-sand">A fishing village, a cliff path and a cove you can only reach on foot. Select a place on the map.</p>
             <div className="mt-8 min-h-28" aria-live="polite">
               {PLACES.filter((p) => p.n === place).map((p) => (
                 <div key={p.n}>
                   <p className="display text-3xl">{p.name}</p>
-                  <p className="mt-2 text-sand/80">{p.text}</p>
+                  <p className="mt-2 text-sand">{p.text}</p>
                 </div>
               ))}
             </div>
@@ -137,8 +137,8 @@ export default function HotelSite() {
                 type="button"
                 onClick={() => setPlace(p.n)}
                 aria-pressed={place === p.n}
-                aria-label={p.name}
-                className={`absolute grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-xs font-semibold transition-transform ${place === p.n ? 'scale-125 bg-terra text-white' : 'bg-sand text-ink hover:scale-110'}`}
+                aria-label={`${p.n}. ${p.name}`}
+                className={`absolute grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-xs font-semibold transition-transform ${place === p.n ? 'scale-125 bg-terra text-white' : 'bg-sand text-ink hover:scale-110'}`}
                 style={{ left: `${p.x}%`, top: `${p.y}%` }}
               >
                 {p.n}

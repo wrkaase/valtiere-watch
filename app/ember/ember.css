@@ -23,3 +23,5 @@ body { margin: 0; }
 .ember-map { position: relative; min-height: 14rem; aspect-ratio: 8/3; background: repeating-linear-gradient(140deg,transparent 0 25px,#fff2da 26px 33px,transparent 34px 64px),#d6c18f; }
 .ember-map button { position: absolute; transform: translate(-50%,-50%); white-space: nowrap; }
 .ember-form, .ember-form label { display: grid; gap: .65rem; max-width: 26rem; }
+
+.ember-form-field { display: grid; gap: .35rem; }

@@ -53,8 +53,8 @@ export default function EmberPage() {
         <section id="order" className="ember-section">
           <h2>Order-ahead preview</h2>
           <form className="ember-form" onSubmit={(event) => { event.preventDefault(); setOrder({ item, cafe: cafes[cafe].name }) }}>
-            <label>Menu item<select value={item} onChange={(event) => { setItem(event.currentTarget.value); setOrder(null) }}>{menu.map(({ name }) => <option key={name}>{name}</option>)}</select></label>
-            <label>Pickup café<select value={cafe} onChange={(event) => { setCafe(Number(event.currentTarget.value)); setOrder(null) }}>{cafes.map(({ name }, index) => <option key={name} value={index}>{name}</option>)}</select></label>
+            <div className="ember-form-field"><label htmlFor="ember-menu-item">Menu item</label><select id="ember-menu-item" value={item} onChange={(event) => { setItem(event.currentTarget.value); setOrder(null) }}>{menu.map(({ name }) => <option key={name}>{name}</option>)}</select></div>
+            <div className="ember-form-field"><label htmlFor="ember-pickup">Pickup café</label><select id="ember-pickup" value={cafe} onChange={(event) => { setCafe(Number(event.currentTarget.value)); setOrder(null) }}>{cafes.map(({ name }, index) => <option key={name} value={index}>{name}</option>)}</select></div>
             <button type="submit">Preview order</button>
             {order && <p role="status">{order.item} at {order.cafe}. Concept site — nothing was sent or stored.</p>}
           </form>

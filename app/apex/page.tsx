@@ -54,9 +54,9 @@ export default function ApexPage() {
         <section id="book" className="apex-section">
           <h2>Request a booking</h2>
           <form className="apex-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true) }}>
-            <label>Service<select value={service} onChange={(event) => { setService(event.currentTarget.value); setSubmitted(false) }}>
+            <div className="apex-form-field"><label htmlFor="apex-service">Service</label><select id="apex-service" value={service} onChange={(event) => { setService(event.currentTarget.value); setSubmitted(false) }}>
               {packages.map(({ name }) => <option key={name}>{name}</option>)}
-            </select></label>
+            </select></div>
             <label>Vehicle make and model<input required maxLength={100} /></label>
             <label>Preferred date<input type="date" required /></label>
             <button type="submit" className="apex-button">Preview booking request</button>

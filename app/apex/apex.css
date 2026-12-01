@@ -26,3 +26,5 @@ body { margin: 0; }
 .apex-form { display: grid; gap: 1rem; max-width: 30rem; }
 .apex-form label { display: grid; gap: .35rem; }
 .apex-form input, .apex-form select { min-height: 44px; width: 100%; padding: .55rem; font: inherit; background: #20292e; color: inherit; border: 1px solid #829094; }
+
+.apex-form-field { display: grid; gap: .35rem; }

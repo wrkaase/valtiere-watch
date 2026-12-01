@@ -91,7 +91,7 @@ export default function BuilderSite() {
                   </li>
                 ))}
               </ol>
-              <p className="mt-4 text-xs text-ink/60">Timeline is illustrative for this concept.</p>
+              <p className="mt-4 text-xs text-ink">Timeline is illustrative for this concept.</p>
             </div>
             <div className="order-1 h-[45svh] overflow-hidden rounded-3xl lg:order-2 lg:h-[80svh]" aria-hidden="true">
               {gl ? <House plan={plan} finish={finish} reveal={reveal} model={model} reduced={reduced} /> : gl === false ? <Elevation reveal={reveal} color={color} /> : null}
